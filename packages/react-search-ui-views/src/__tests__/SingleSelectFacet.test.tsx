@@ -1,5 +1,5 @@
 import React from "react";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import SingleSelectFacet from "../SingleSelectFacet";
 import { FacetViewProps } from "../types";
 
@@ -95,6 +95,36 @@ describe("determining selected option", () => {
         options={params.options.map((o) => ({ ...o, selected: false }))}
       />
     );
+    expect(
+      container.querySelector(".sui-select__placeholder")
+    ).toHaveTextContent("Select...");
+  });
+
+  it("will show the placeholder again when the selected value is cleared", () => {
+    const onChange = jest.fn();
+    const withSelected = (name?: string) => (
+      <SingleSelectFacet
+        {...params}
+        onChange={onChange}
+        options={params.options.map((o) => ({
+          ...o,
+          selected: (o.value as { name: string }).name === name
+        }))}
+      />
+    );
+    const { container, getByText, rerender } = render(withSelected());
+
+    fireEvent.keyDown(container.querySelector("input"), { key: "ArrowDown" });
+    fireEvent.click(getByText("Range 2"));
+    expect(onChange).toHaveBeenCalledWith(params.options[1].value);
+
+    rerender(withSelected("Range 2"));
+    expect(
+      container.querySelector(".sui-select__single-value")
+    ).toHaveTextContent("Range 2");
+
+    rerender(withSelected());
+    expect(container.querySelector(".sui-select__single-value")).toBeNull();
     expect(
       container.querySelector(".sui-select__placeholder")
     ).toHaveTextContent("Select...");

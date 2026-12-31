@@ -45,9 +45,11 @@ function Sorting({
 }: SortingViewProps) {
   const selectedValue = value;
 
-  const selectedOption = selectedValue
-    ? options.find((option) => option.value === selectedValue)
-    : null;
+  // react-select keeps its own last value when it is given undefined, so use null
+  const selectedOption =
+    (selectedValue &&
+      options.find((option) => option.value === selectedValue)) ||
+    null;
 
   return (
     <div className={appendClassName("sui-sorting", className)} {...rest}>
