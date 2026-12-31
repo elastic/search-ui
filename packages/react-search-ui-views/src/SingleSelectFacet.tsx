@@ -43,7 +43,8 @@ function SingleSelectFacet({
   onChange,
   options
 }: FacetViewProps) {
-  let selectedSelectBoxOption;
+  // react-select keeps its own last value when it is given undefined, so use null
+  let selectedSelectBoxOption = null;
   let isSelectedSelectBoxOptionSet = false;
 
   const selectBoxOptions = options.map((option) => {
