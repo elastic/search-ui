@@ -23,6 +23,11 @@ describe("#decode", () => {
     expect(subject(value)).toEqual(1.1);
   });
 
+  it("Will unpad a negative float value", () => {
+    const value = "n_-1.5_n";
+    expect(subject(value)).toEqual(-1.5);
+  });
+
   it("Will unpad a more difficult float value", () => {
     const value = "n_0.6000000000000001_n";
     expect(subject(value)).toEqual(0.6000000000000001);
@@ -36,6 +41,21 @@ describe("#decode", () => {
   it("Will unpad a false boolean value", () => {
     const value = "b_false_b";
     expect(subject(value)).toEqual(false);
+  });
+
+  it("Will defer to default decoder for String values that contain a number marker", () => {
+    const value = "kitchen_2_north";
+    expect(subject(value)).toEqual("value from default decoder");
+  });
+
+  it("Will defer to default decoder for String values that end in a partial number marker", () => {
+    const value = "run_10_now";
+    expect(subject(value)).toEqual("value from default decoder");
+  });
+
+  it("Will defer to default decoder for an empty number marker", () => {
+    const value = "n__n";
+    expect(subject(value)).toEqual("value from default decoder");
   });
 
   it("Will defer to default decoder for String values that match inner, but not exactly", () => {
